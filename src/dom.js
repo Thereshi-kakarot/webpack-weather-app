@@ -9,4 +9,6 @@ searchButton.addEventListener("click", () => {
     if(searchInput.value === "") {
         throw new Error("Please enter a city name");
     }
+
+    
 });
