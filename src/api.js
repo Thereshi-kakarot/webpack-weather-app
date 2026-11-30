@@ -1,11 +1,21 @@
-async function fetchWeatherData(city) {
+export async function fetchWeatherData(city) {
 
     const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${process.env.API_KEY}&units=metric`);
 
     if(!response.ok) {
-        throw new Error("City not found");
+        throw new Error("Weather request failed");
     }
     return response.json();
 }
-console.log(fetchWeatherData("New York"));
+
+export async function fetchForecastData(city) {
+
+    const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${process.env.API_KEY}&units=metric`);
+
+    if(!response.ok) {
+        throw new Error("Forecast request failed");
+    }
+    return response.json();
+}
+
 
