@@ -1,4 +1,5 @@
 import { fetchWeatherData, fetchForecastData } from "./api.js";
+import { iconClasses } from "./utilities.js";
 
 const searchInput = document.querySelector("#search-input");
 const searchButton = document.querySelector(".search-btn");
@@ -23,5 +24,7 @@ searchButton.addEventListener("click", async () => {
         console.log(error);
     }
     
+
+
     
 });
