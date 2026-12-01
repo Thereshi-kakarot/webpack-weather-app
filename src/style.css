@@ -93,7 +93,21 @@ body{
   -webkit-backdrop-filter: blur(12px) saturation(150%);
   margin: 30px 25px;
   border-radius: 20px;
-
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 20px;
+}
+.hourly-forecast-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 20%;
+  margin: 10px auto;
+  background-color: transparent;
+  padding: 15px 20px;
+  
 }
 /*Hourly Forecast Section ends*/
 /*Air Conditions Section starts*/

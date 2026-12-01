@@ -12,6 +12,7 @@ const chanceOfRain = document.querySelector(".chance-of-rain");
 const humidity = document.querySelector(".humidity");
 const windSpeed = document.querySelector(".wind-speed");
 const hourlyForecast = document.querySelector(".hourly-forecast-section");
+const dailyForecast = document.querySelector(".forecast-section");
 
 
 searchButton.addEventListener("click", async () => {
@@ -36,6 +37,7 @@ searchButton.addEventListener("click", async () => {
     }
     
     await renderHourlyForecast(searchInput.value);
+    await renderDailyForecast(searchInput.value);
   
 });
 
@@ -65,3 +67,29 @@ async function renderHourlyForecast(city) {
         alert("Could not fetch forecast data. Please check the city name and try again.");
     }
 }
+    async function renderDailyForecast(city) {
+        try {
+            const forecastData = await fetchForecastData(city);
+            dailyForecast.innerHTML = "";
+            const dailyData = forecastData.list.filter(item => item.dt_txt.includes("12:00:00"));
+
+            dailyData.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "forecast-card";
+                const date = new Date(item.dt * 1000).toLocaleDateString([], {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric"
+                });
+                card.innerHTML = `
+                <span>${date}</span>
+                <i class="bi ${iconClasses[item.weather[0].icon] || "bi-question"}"></i>
+                <strong>${Math.round(item.main.temp)}°C</strong>
+                `;
+                dailyForecast.appendChild(card);
+            });
+        } catch (error) {
+            alert("Could not fetch daily forecast data. Please check the city name and try again.");
+        }
+    }
+
