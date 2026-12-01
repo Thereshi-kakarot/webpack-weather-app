@@ -11,6 +11,7 @@ const realFeel = document.querySelector(".real-feel");
 const chanceOfRain = document.querySelector(".chance-of-rain");
 const humidity = document.querySelector(".humidity");
 const windSpeed = document.querySelector(".wind-speed");
+const hourlyForecast = document.querySelector(".hourly-forecast-section");
 
 
 searchButton.addEventListener("click", async () => {
@@ -27,7 +28,6 @@ searchButton.addEventListener("click", async () => {
         weatherTemp.textContent = `${data.main.temp.toFixed(2)}°C`;
         weatherIcon.className = `bi ${iconClasses[data.weather[0].icon] || "bi-question"}`;
         realFeel.textContent = `${data.main.feels_like.toFixed(2)}°C`;
-        chanceOfRain.textContent = `${data.rain ? data.rain['1h'] : 0}%`;
         humidity.textContent = `${data.main.humidity}%`;
         windSpeed.textContent = `${data.wind.speed.toFixed(2)} m/s`;
     }catch(error) {
@@ -35,7 +35,33 @@ searchButton.addEventListener("click", async () => {
         console.log(error);
     }
     
-
-
-    
+    await renderHourlyForecast(searchInput.value);
+  
 });
+
+async function renderHourlyForecast(city) {
+    try {
+        const forecastData = await fetchForecastData(city);
+        hourlyForecast.innerHTML = "";
+        chanceOfRain.textContent = `${Math.round((forecastData.list[0]?.pop || 0) * 100)}%`;
+
+        forecastData.list.slice(0, 5).forEach(item => {
+            const card = document.createElement("div");
+            card.className = "hourly-forecast-card";
+
+             const time = new Date(item.dt * 1000).toLocaleTimeString([], {
+            hour: "numeric",
+            minute: "2-digit"
+        });
+
+        card.innerHTML = `
+        <span>${time}</span>
+        <i class="bi ${iconClasses[item.weather[0].icon] || "bi-question"}"></i>
+         <strong>${Math.round(item.main.temp)}°C</strong>
+        `
+        hourlyForecast.appendChild(card);
+        });
+    } catch (error) {
+        alert("Could not fetch forecast data. Please check the city name and try again.");
+    }
+}
