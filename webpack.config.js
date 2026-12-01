@@ -1,5 +1,10 @@
 import path from "node:path";
 import HtmlWebpackPlugin from "html-webpack-plugin";
+import webpack from "webpack";
+import dotenv from "dotenv";
+
+const env = dotenv.config();
+const apiKey = env.parsed?.API_KEY;
 
 export default {
   mode: "development",
@@ -12,6 +17,9 @@ export default {
   plugins: [
      new HtmlWebpackPlugin({
       template: "./src/template.html",
+    }),
+    new webpack.DefinePlugin({
+      "process.env.API_KEY": JSON.stringify(apiKey ?? ""),
     }),
   ],
   module: {
