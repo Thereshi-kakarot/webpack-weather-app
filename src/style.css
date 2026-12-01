@@ -12,6 +12,8 @@
 
 body{
   background-color: var(--main-color);
+  background-image: url('https://images.unsplash.com/photo-1773547775137-113e29e71c41?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+  background-size: cover;
   color: var(--text-color);
   font-family: 'Poppins', sans-serif;
 }
@@ -88,7 +90,7 @@ body{
 .hourly-forecast-section{
   height: 20vh;
   width: 60%;
-  background-color: #666;
+  background-color: rgb(102, 102, 102, 0.5);
   backdrop-filter: blur(12px) saturation(150%);
   -webkit-backdrop-filter: blur(12px) saturation(150%);
   margin: 30px 25px;
@@ -114,7 +116,7 @@ body{
 .condition-section{
   height: 30vh;
   width: 60%;
-  background-color: #666;
+  background-color: rgb(102, 102, 102, 0.5);
   backdrop-filter: blur(12px) saturation(150%);
   -webkit-backdrop-filter: blur(12px) saturation(150%);
   margin: 30px;
@@ -131,7 +133,7 @@ body{
   top: 25px;
   height: 100vh;
   width: 30%;
-  background-color: #666;
+  background-color: rgb(102, 102, 102, 0.5);
   backdrop-filter: blur(12px) saturation(150%);
   -webkit-backdrop-filter: blur(12px) saturation(150%);
   border-radius: 20px;
